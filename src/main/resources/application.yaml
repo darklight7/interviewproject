@@ -53,3 +53,22 @@ notif:
   # Bootstrap platform-admin API key. If blank, one is generated and logged once on first startup.
   bootstrap:
     platform-api-key: ''
+
+  api:
+    # Cap on items in a single batch send, so one request cannot pin a request thread indefinitely.
+    max-batch-size: 500
+
+  # Simulated provider behaviour. Defaults are deliberately quiet; scripts/demo.sh raises the failure
+  # rates so retry, backoff and dead-lettering are visible in a live run.
+  providers:
+    defaults:
+      latency-ms-min: 5
+      latency-ms-max: 40
+      transient-failure-rate: 0.0
+      permanent-failure-rate: 0.0
+      timeout-rate: 0.0
+    overrides:
+      IN_APP:
+        # No network hop: in-app writes straight to the inbox table.
+        latency-ms-min: 0
+        latency-ms-max: 0
