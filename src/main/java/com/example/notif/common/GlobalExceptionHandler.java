@@ -3,6 +3,8 @@ package com.example.notif.common;
 import java.util.Comparator;
 import java.util.List;
 
+import com.example.notif.template.TemplateVariableException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -28,6 +30,20 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleApiException(ApiException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.status(), ex.getMessage());
         problem.setTitle(ex.title());
+        return problem;
+    }
+
+    /**
+     * Template failures carry the full set of missing variables so a caller can fix every one of them
+     * in a single round trip rather than discovering them one at a time.
+     */
+    @ExceptionHandler(TemplateVariableException.class)
+    public ProblemDetail handleTemplateVariable(TemplateVariableException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(ex.status(), ex.getMessage());
+        problem.setTitle(ex.title());
+        if (!ex.getMissingVariables().isEmpty()) {
+            problem.setProperty("missingVariables", ex.getMissingVariables());
+        }
         return problem;
     }
 
