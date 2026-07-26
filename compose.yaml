@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: 'postgres:16'
+    environment:
+      - 'POSTGRES_DB=notif'
+      - 'POSTGRES_USER=notif'
+      - 'POSTGRES_PASSWORD=notif'
+    ports:
+      - '5432:5432'
+    healthcheck:
+      test: [ 'CMD-SHELL', 'pg_isready -U notif -d notif' ]
+      interval: 5s
+      timeout: 3s
+      retries: 10

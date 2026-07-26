@@ -1,0 +1,23 @@
+# Test profile. Datasource properties are supplied by Testcontainers via @ServiceConnection.
+spring:
+  # Tests get their database from Testcontainers, so the compose file must not also be started.
+  docker:
+    compose:
+      enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    com.example.notif: DEBUG
+    org.testcontainers: WARN
+    com.github.dockerjava: WARN
+
+notif:
+  bootstrap:
+    platform-api-key: 'plat_live_test_bootstrap_key'
